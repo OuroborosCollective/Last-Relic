@@ -1089,6 +1089,93 @@ object GameRuntimeValidator {
     if (cleanTrait.isEmpty()) return false
     return merchantTraitKeywords.any { cleanTrait.contains(it) }
   }
+
+  data class MemoryNodeInput(
+    val type: String,
+    val desc: String,
+    val floor: Int = 1,
+    val time: String = "",
+    val companionId: String = "",
+    val companionName: String = ""
+  )
+
+  data class ClassifiedMemoryNode(
+    val companionId: String,
+    val companionName: String,
+    val type: String,
+    val floor: Int,
+    val desc: String,
+    val time: String,
+    val isKeyNode: Boolean,
+    val isCompanionRescue: Boolean,
+    val isRescue: Boolean,
+    val isConflict: Boolean,
+    val category: String,
+    val iconKey: String,
+    val iconSymbol: String,
+    val iconColorHex: String
+  )
+
+  /**
+   * Classifies recorded companion historyNodes into structured Memory Log entries,
+   * highlighting key Memory Nodes such as specific dungeon floors where companions were saved
+   * and assigning unique visual icons per event type.
+   */
+  fun classifyMemoryNode(node: MemoryNodeInput): ClassifiedMemoryNode {
+    val safeFloor = node.floor.coerceAtLeast(1)
+    val isCompanionRescue = node.type == "Saved" || node.type == "DangerRescue"
+    val isPlayerRescue = node.type == "PlayerSaved"
+    val isRescue = isCompanionRescue || isPlayerRescue
+    val isConflict = node.type == "Conflict"
+    val isTrade = node.type == "Traded" || node.type == "WhetstoneApplied"
+    val isKeyNode = isRescue || isConflict || isTrade
+    val category = when {
+      isRescue -> "rescue"
+      isConflict || node.type == "EnemyKill" -> "combat"
+      isTrade -> "trade"
+      else -> "other"
+    }
+    val (iconKey, iconSymbol, iconColorHex) = when (node.type) {
+      "Saved" -> Triple("green_leaf", "🌿", "#4ade80")
+      "DangerRescue" -> Triple("emerald_leaf", "🍃", "#34d399")
+      "PlayerSaved" -> Triple("guardian_shield", "🛡️", "#4fd1ff")
+      "Conflict" -> Triple("red_skull", "💀", "#ff4a4a")
+      "WhetstoneApplied" -> Triple("arcane_whetstone", "💎", "#c77dff")
+      "Traded" -> Triple("gold_scales", "⚖️", "#ffd54a")
+      "EnemyKill" -> Triple("crossed_swords", "⚔️", "#60a5fa")
+      else -> Triple("chronicle_scroll", "📜", "#9ec7ff")
+    }
+    return ClassifiedMemoryNode(
+      companionId = node.companionId,
+      companionName = node.companionName,
+      type = node.type,
+      floor = safeFloor,
+      desc = node.desc,
+      time = node.time,
+      isKeyNode = isKeyNode,
+      isCompanionRescue = isCompanionRescue,
+      isRescue = isRescue,
+      isConflict = isConflict,
+      category = category,
+      iconKey = iconKey,
+      iconSymbol = iconSymbol,
+      iconColorHex = iconColorHex
+    )
+  }
+
+  fun buildCompanionMemoryLog(
+    nodes: List<MemoryNodeInput>,
+    filterMode: String = "all"
+  ): List<ClassifiedMemoryNode> {
+    val classified = nodes.map { classifyMemoryNode(it) }.asReversed()
+    return when (filterMode.lowercase()) {
+      "key" -> classified.filter { it.isKeyNode }
+      "rescue" -> classified.filter { it.isRescue }
+      "combat" -> classified.filter { it.category == "combat" }
+      "trade" -> classified.filter { it.category == "trade" }
+      else -> classified
+    }
+  }
 }
 
 

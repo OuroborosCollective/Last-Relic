@@ -1285,6 +1285,241 @@ table.lb .you{background:rgba(79,209,255,.14)}
   font-style: italic;
   color: #dceaff;
 }
+/* Expandable NPC Memory Log & Key Memory Nodes */
+.adv-mem-log-toggle {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 213, 74, 0.42);
+  background: rgba(255, 213, 74, 0.1);
+  color: #ffe28a;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.adv-mem-log-toggle:hover,
+.adv-mem-log-toggle.expanded {
+  background: rgba(255, 213, 74, 0.22);
+  border-color: #ffd54a;
+}
+.adv-mem-log-drawer {
+  display: none;
+  margin-top: 6px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(8, 12, 22, 0.92);
+  border: 1px solid rgba(255, 213, 74, 0.28);
+  max-height: 155px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.adv-mem-log-drawer.open {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.npc-memory-log-box {
+  background: rgba(12, 18, 32, 0.97);
+  border: 1.5px solid rgba(255, 213, 74, 0.42);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.npc-memory-log-header-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #ffd54a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: left;
+}
+.npc-memory-log-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 213, 74, 0.14);
+  border: 1px solid rgba(255, 213, 74, 0.45);
+  color: #ffe28a;
+  white-space: nowrap;
+}
+.npc-memory-log-drawer {
+  display: none;
+  margin-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 8px;
+}
+.npc-memory-log-drawer.open {
+  display: block;
+}
+.npc-memory-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.npc-memory-filter-btn {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 199, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #b7d2f7;
+  cursor: pointer;
+}
+.npc-memory-filter-btn.active {
+  background: rgba(255, 213, 74, 0.22);
+  border-color: #ffd54a;
+  color: #fff3c4;
+}
+.npc-memory-log-list {
+  max-height: 190px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+.memory-node-entry {
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 10.5px;
+  color: #dce6f7;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.memory-node-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  line-height: 1;
+  background: rgba(158, 199, 255, 0.12);
+  border: 1px solid rgba(158, 199, 255, 0.38);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  margin-top: 1px;
+}
+.memory-node-icon.icon-rescue {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+  color: #6dff9b;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.28);
+}
+.memory-node-icon.icon-danger-rescue {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.26);
+}
+.memory-node-icon.icon-player-saved {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #4fd1ff;
+  color: #7dd3fc;
+}
+.memory-node-icon.icon-conflict {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: #ff4a4a;
+  color: #ff5c5c;
+  box-shadow: 0 0 10px rgba(255, 74, 74, 0.3);
+}
+.memory-node-icon.icon-trade {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: #ffd54a;
+  color: #fde047;
+}
+.memory-node-icon.icon-whetstone {
+  background: rgba(192, 132, 252, 0.2);
+  border-color: #c77dff;
+  color: #e9d5ff;
+}
+.memory-node-icon.icon-kill {
+  background: rgba(96, 165, 250, 0.18);
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+.memory-node-body {
+  flex: 1;
+  min-width: 0;
+}
+.memory-node-entry.is-key-node {
+  border-left: 3px solid #ffd54a;
+  background: rgba(255, 213, 74, 0.08);
+  box-shadow: inset 0 0 12px rgba(255, 213, 74, 0.08);
+}
+.memory-node-entry.is-rescue-node {
+  border-color: rgba(109, 255, 155, 0.58);
+  border-left: 3px solid #6dff9b;
+  background: linear-gradient(90deg, rgba(109, 255, 155, 0.14), rgba(16, 28, 38, 0.88));
+  box-shadow: 0 0 10px rgba(109, 255, 155, 0.16);
+}
+.memory-node-entry.is-conflict-node {
+  border-color: rgba(255, 107, 107, 0.55);
+  border-left: 3px solid #ff6b6b;
+  background: linear-gradient(90deg, rgba(255, 74, 74, 0.14), rgba(24, 14, 20, 0.88));
+}
+.memory-node-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+.memory-floor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: rgba(79, 209, 255, 0.14);
+  border: 1px solid rgba(79, 209, 255, 0.45);
+  color: #9be8ff;
+}
+.memory-node-entry.is-rescue-node .memory-floor-badge {
+  background: rgba(109, 255, 155, 0.22);
+  border-color: #6dff9b;
+  color: #d6ffe4;
+}
+.memory-key-badge {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  background: rgba(255, 213, 74, 0.2);
+  border: 1px solid #ffd54a;
+  color: #ffd54a;
+  letter-spacing: 0.2px;
+}
+.memory-node-story {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #eef5ff;
+}
 .npc-interaction-log-box {
   background: rgba(13, 19, 33, 0.96);
   border: 1.5px solid rgba(158, 199, 255, 0.38);
@@ -1747,6 +1982,22 @@ table.lb .you{background:rgba(79,209,255,.14)}
   </div>
   <div style="font-weight:800;font-size:13px;text-align:left;color:#ffd54a;margin-bottom:6px">📜 Gefährten &amp; Gedächtnis-Knoten (Memory Nodes):</div>
   <div class="adv-relations-list" id="advRelationsList"></div>
+  <div class="npc-memory-log-box" id="npcMemoryLogBox">
+   <button type="button" class="npc-memory-log-header-btn" id="btnToggleNpcMemoryLog" aria-expanded="false" onclick="toggleNpcMemoryLog()">
+    <span id="npcMemoryLogTitle">📖 Memory Log (Schlüssel-Erinnerungen)</span>
+    <span class="npc-memory-log-pill" id="npcMemoryLogCount">0 Knoten · ▾ Expand</span>
+   </button>
+   <div class="npc-memory-log-drawer" id="npcMemoryLogDrawer">
+    <div class="npc-memory-filter-row" id="npcMemoryFilterRow">
+     <button type="button" class="npc-memory-filter-btn active" data-mem-filter="all" onclick="setNpcMemoryLogFilter('all')">Alle</button>
+     <button type="button" class="npc-memory-filter-btn" data-mem-filter="key" onclick="setNpcMemoryLogFilter('key')">★ Key Memory Nodes</button>
+     <button type="button" class="npc-memory-filter-btn" data-mem-filter="rescue" onclick="setNpcMemoryLogFilter('rescue')">🌿 Rettungen (Floor)</button>
+     <button type="button" class="npc-memory-filter-btn" data-mem-filter="combat" onclick="setNpcMemoryLogFilter('combat')">💀 Kampf &amp; Konflikt</button>
+     <button type="button" class="npc-memory-filter-btn" data-mem-filter="trade" onclick="setNpcMemoryLogFilter('trade')">⚖️ Handel</button>
+    </div>
+    <div class="npc-memory-log-list" id="npcMemoryLogList"></div>
+   </div>
+  </div>
   <div class="npc-interaction-log-box" id="npcInteractionLogBox">
    <div class="npc-interaction-log-head">
     <span id="npcSpeechHistoryTitle">💬 Letzte NPC-Interaktionen &amp; Dialog-Verlauf</span>
@@ -8246,6 +8497,301 @@ function renderNpcRelationsModal(){
    ?`✓ Verifiziert · ⚔️ ${totalDefeated} Kills · 🛡️ ${totalSavedPlayer}× Gerettet · 🏷️ -${discPct}% Rabatt`
    :`✓ Verified · ⚔️ ${totalDefeated} Kills · 🛡️ ${totalSavedPlayer}× Saved · 🏷️ -${discPct}% Discount`;
  }
+let npcMemoryLogExpanded=false;
+let npcMemoryLogFilter='all';
+const npcCompanionMemoryLogOpen={};
+
+function getMemoryNodeIconMeta(rawType){
+ if(rawType==='Saved'){
+  return {
+   iconKey:'green_leaf',
+   iconClass:'icon-rescue',
+   iconHtml:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4ade80" d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>',
+   iconText:'🌿',
+   label:'Rescue (Saved)'
+  };
+ }
+ if(rawType==='DangerRescue'){
+  return {
+   iconKey:'emerald_leaf',
+   iconClass:'icon-danger-rescue',
+   iconHtml:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>',
+   iconText:'🍃',
+   label:'Danger Rescue'
+  };
+ }
+ if(rawType==='PlayerSaved'){
+  return {
+   iconKey:'guardian_shield',
+   iconClass:'icon-player-saved',
+   iconHtml:'🛡️',
+   iconText:'🛡️',
+   label:'Companion Saved Player'
+  };
+ }
+ if(rawType==='Conflict'){
+  return {
+   iconKey:'red_skull',
+   iconClass:'icon-conflict',
+   iconHtml:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4a4a" d="M12 2C7.58 2 4 5.58 4 10c0 2.54 1.19 4.81 3.05 6.29V19a1 1 0 0 0 1 1h1v-2h1.5v2h3v-2H15v2h1a1 1 0 0 0 1-1v-2.71A7.97 7.97 0 0 0 20 10c0-4.42-3.58-8-8-8Zm-3 10a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Zm6 0a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Zm-3 3.5-1.2-2h2.4L12 15.5Z"/></svg>',
+   iconText:'💀',
+   label:'Conflict'
+  };
+ }
+ if(rawType==='WhetstoneApplied'){
+  return {
+   iconKey:'arcane_whetstone',
+   iconClass:'icon-whetstone',
+   iconHtml:'💎',
+   iconText:'💎',
+   label:'Whetstone Forge'
+  };
+ }
+ if(rawType==='Traded'){
+  return {
+   iconKey:'gold_scales',
+   iconClass:'icon-trade',
+   iconHtml:'⚖️',
+   iconText:'⚖️',
+   label:'Guild Trade'
+  };
+ }
+ if(rawType==='EnemyKill'){
+  return {
+   iconKey:'crossed_swords',
+   iconClass:'icon-kill',
+   iconHtml:'⚔️',
+   iconText:'⚔️',
+   label:'Combat Kill'
+  };
+ }
+ return {
+  iconKey:'chronicle_scroll',
+  iconClass:'',
+  iconHtml:'📜',
+  iconText:'📜',
+  label:'Memory Event'
+ };
+}
+
+function classifyNpcMemoryNode(node, prof, index){
+ const rawType=(node&&node.type)?String(node.type):'Event';
+ const floor=Math.max(1,Math.floor(Number(node&&node.floor)||1));
+ const time=(node&&node.time)?String(node.time):'';
+ const desc=(node&&node.desc)?String(node.desc):rawType;
+ const compName=prof?prof.name:(node&&node.npcName?String(node.npcName):'Gefährte');
+ const compId=prof?prof.id:(node&&node.npcId?String(node.npcId):'unknown');
+ const compIcon=prof?prof.icon:(node&&node.icon?String(node.icon):'🛡️');
+ const isCompanionRescue=(rawType==='Saved'||rawType==='DangerRescue');
+ const isPlayerRescue=(rawType==='PlayerSaved');
+ const isRescue=isCompanionRescue||isPlayerRescue;
+ const isConflict=(rawType==='Conflict');
+ const isTrade=(rawType==='Traded'||rawType==='WhetstoneApplied');
+ const isKeyNode=isRescue||isConflict||isTrade;
+ const category=isRescue?'rescue':(isConflict||rawType==='EnemyKill')?'combat':isTrade?'trade':'other';
+ const iconMeta=getMemoryNodeIconMeta(rawType);
+ let badgeLabelDe=`${iconMeta.iconText} Kampf-Ereignis`,badgeLabelEn=`${iconMeta.iconText} Combat Event`;
+ let storyTextDe=desc,storyTextEn=desc;
+ if(rawType==='Saved'){
+  badgeLabelDe=`🌿 Schlüssel-Erinnerung · Gerettet auf Ebene ${floor}`;
+  badgeLabelEn=`🌿 Key Memory · Saved on Floor ${floor}`;
+  storyTextDe=`Auf Ebene ${floor} rettetest du ${compName} aus höchster Not – ein unvergesslicher Wendepunkt eures Bündnisses.`;
+  storyTextEn=`On Floor ${floor}, you saved ${compName} from mortal peril — forging a lasting bond.`;
+ }else if(rawType==='DangerRescue'){
+  badgeLabelDe=`🍃 Schlüssel-Erinnerung · Aus Gefahr befreit (Ebene ${floor})`;
+  badgeLabelEn=`🍃 Key Memory · Rescued in Danger (Floor ${floor})`;
+  storyTextDe=`Auf Ebene ${floor} schlugst du die Umzingelung zurück und bewahrtest ${compName} vor dem Fall.`;
+  storyTextEn=`On Floor ${floor}, you broke the encirclement and saved ${compName} from defeat.`;
+ }else if(rawType==='PlayerSaved'){
+  badgeLabelDe=`🛡️ Heldentat · ${compName} rettete dich (Ebene ${floor})`;
+  badgeLabelEn=`🛡️ Heroic Memory · ${compName} Saved You (Floor ${floor})`;
+  storyTextDe=`Als deine Kräfte auf Ebene ${floor} schwanden, warf sich ${compName} dazwischen (${desc}).`;
+  storyTextEn=`When your strength faded on Floor ${floor}, ${compName} intervened (${desc}).`;
+ }else if(rawType==='Conflict'){
+  badgeLabelDe=`💀 Narben-Erinnerung · Konflikt auf Ebene ${floor}`;
+  badgeLabelEn=`💀 Scar Memory · Conflict on Floor ${floor}`;
+  storyTextDe=`Auf Ebene ${floor} kam es zum blutigen Bruch mit ${compName}: ${desc}.`;
+  storyTextEn=`On Floor ${floor}, conflict fractured your bond with ${compName}: ${desc}.`;
+ }else if(rawType==='WhetstoneApplied'){
+  badgeLabelDe=`💎 Klingen-Segen · Ebene ${floor}`;
+  badgeLabelEn=`💎 Whetstone Pact · Floor ${floor}`;
+  storyTextDe=`Ebene ${floor}: ${desc}.`;
+  storyTextEn=`Floor ${floor}: ${desc}.`;
+ }else if(rawType==='Traded'){
+  badgeLabelDe=`⚖️ Gilden-Pakt · Ebene ${floor}`;
+  badgeLabelEn=`⚖️ Guild Pact · Floor ${floor}`;
+  storyTextDe=`Ebene ${floor}: ${desc}.`;
+  storyTextEn=`Floor ${floor}: ${desc}.`;
+ }else if(rawType==='EnemyKill'){
+  badgeLabelDe=`⚔️ Gefecht · Ebene ${floor}`;
+  badgeLabelEn=`⚔️ Battle · Floor ${floor}`;
+  storyTextDe=`Ebene ${floor}: ${desc}.`;
+  storyTextEn=`Floor ${floor}: ${desc}.`;
+ }
+ return {
+  id:`mem_${compId}_${index}`,
+  compId,
+  compName,
+  compIcon,
+  type:rawType,
+  floor,
+  time,
+  desc,
+  isKeyNode,
+  isCompanionRescue,
+  isRescue,
+  isConflict,
+  isTrade,
+  category,
+  iconKey:iconMeta.iconKey,
+  iconClass:iconMeta.iconClass,
+  iconHtml:iconMeta.iconHtml,
+  iconText:iconMeta.iconText,
+  iconLabel:iconMeta.label,
+  badgeLabel:lang==='de'?badgeLabelDe:badgeLabelEn,
+  storyText:lang==='de'?storyTextDe:storyTextEn,
+  order:index
+ };
+}
+
+function buildCompanionMemoryLogEntries(storeObj=npcMemStore, filterMode=npcMemoryLogFilter){
+ const store=storeObj||npcMemStore;
+ const allEntries=[];
+ for(let rIdx=0;rIdx<ADV_ROSTER.length;rIdx++){
+  const prof=ADV_ROSTER[rIdx];
+  const mem=(store===npcMemStore)?getAdvMemory(prof.id):(store[prof.id]||{historyNodes:[]});
+  const nodes=Array.isArray(mem.historyNodes)?mem.historyNodes:[];
+  for(let i=0;i<nodes.length;i++){
+   if(!nodes[i])continue;
+   const classified=classifyNpcMemoryNode(nodes[i],prof,i);
+   allEntries.push(classified);
+  }
+ }
+ // Newest recorded events first (higher floor / later index first for clear chronology)
+ allEntries.sort((a,b)=>(b.order-a.order)||(b.floor-a.floor));
+ const filtered=allEntries.filter(entry=>{
+  if(filterMode==='key')return entry.isKeyNode;
+  if(filterMode==='rescue')return entry.isRescue;
+  if(filterMode==='combat')return entry.category==='combat';
+  if(filterMode==='trade')return entry.category==='trade';
+  return true;
+ });
+ return {allEntries,filtered};
+}
+
+function renderMemoryNodeEntryHtml(entry, includeCompanionHeader){
+ const cls=[
+  'memory-node-entry',
+  entry.isKeyNode?'is-key-node':'',
+  entry.isRescue?'is-rescue-node':'',
+  entry.isConflict?'is-conflict-node':''
+ ].filter(Boolean).join(' ');
+ const floorText=`🗝️ ${lang==='de'?'Ebene':'Floor'} ${entry.floor}`;
+ const keyBadgeHtml=entry.isKeyNode
+  ?`<span class="memory-key-badge">${entry.isCompanionRescue?(lang==='de'?'★ Gerettet-Knoten':'★ Saved Node'):(lang==='de'?'★ Key Memory':'★ Key Memory')}</span>`
+  :'';
+ const compPrefix=includeCompanionHeader?`<b>${entry.compIcon} ${entry.compName}</b> · `:'';
+ return `<div class="${cls}" data-memory-type="${entry.type}" data-memory-floor="${entry.floor}" data-is-key-memory="${entry.isKeyNode?'true':'false'}" data-node-icon="${entry.iconKey}">
+  <span class="memory-node-icon ${entry.iconClass}" title="${entry.iconLabel}" aria-label="${entry.iconLabel}">${entry.iconHtml}</span>
+  <div class="memory-node-body">
+   <div class="memory-node-top">
+    <span>${compPrefix}<span class="memory-floor-badge">${floorText}</span> ${keyBadgeHtml}</span>
+    <small style="opacity:.72">${entry.time||''}</small>
+   </div>
+   <div class="memory-node-story"><b>${entry.badgeLabel}</b><br>${entry.storyText}</div>
+  </div>
+ </div>`;
+}
+
+function toggleNpcMemoryLog(forceOpen){
+ npcMemoryLogExpanded=(typeof forceOpen==='boolean')?forceOpen:!npcMemoryLogExpanded;
+ renderNpcRelationsModal();
+}
+window.toggleNpcMemoryLog=toggleNpcMemoryLog;
+
+function toggleCompanionMemoryLog(npcId){
+ npcCompanionMemoryLogOpen[npcId]=!npcCompanionMemoryLogOpen[npcId];
+ renderNpcRelationsModal();
+}
+window.toggleCompanionMemoryLog=toggleCompanionMemoryLog;
+
+function setNpcMemoryLogFilter(filterMode){
+ npcMemoryLogFilter=filterMode||'all';
+ if(!npcMemoryLogExpanded)npcMemoryLogExpanded=true;
+ renderNpcRelationsModal();
+}
+window.setNpcMemoryLogFilter=setNpcMemoryLogFilter;
+
+function renderNpcRelationsModal(){
+ if(typeof verifyNpcRelationsData==='function')verifyNpcRelationsData(S,npcMemStore);
+ const verification=verifyNpcRelationsData(S,npcMemStore);
+ const trust=verification.factionTrust;
+ const tier=getFactionTier(trust);
+ if($('factionTrustVal'))$('factionTrustVal').textContent=trust;
+ if($('factionTierBadge')){
+  $('factionTierBadge').textContent=`${tier.icon} ${lang==='de'?tier.name:tier.nameEn}`;
+  $('factionTierBadge').style.borderColor=tier.color;
+  $('factionTierBadge').style.color=tier.color;
+ }
+ if($('factionTierDesc'))$('factionTierDesc').textContent=tier.desc;
+ if($('factionProgFill')){
+  const pct=cl(trust,0,100);
+  $('factionProgFill').style.width=pct+'%';
+ }
+ const grid=$('factionUnlocksGrid');
+ if(grid){
+  grid.innerHTML=FACTION_TIERS.slice(1).map(t=>{
+   const isUnlocked=trust>=t.min;
+   return `<div class="faction-unlock-item ${isUnlocked?'unlocked':''}">
+    <div style="font-weight:800;color:${isUnlocked?'#6dff9b':'#ff9e9e'}">${t.icon} ${t.min}+ Vertrauen: ${isUnlocked?'✓ Aktiv':'🔒 Gesperrt'}</div>
+    <div style="font-size:9.5px;opacity:.9">${t.desc}</div>
+   </div>`;
+  }).join('');
+ }
+ // Render Battle Stats section in NPC Relations modal with combat progression tier badge & progress bar
+ const battleGrid=$('npcBattleStatsGrid');
+ const battleTotals=$('battleStatsTotals');
+ let totalDefeated=0,totalSavedPlayer=0;
+ if(battleGrid){
+  battleGrid.innerHTML=ADV_ROSTER.map(prof=>{
+   const mem=getAdvMemory(prof.id);
+   const kills=mem.enemiesDefeated||0;
+   const saves=mem.timesSavedPlayer||0;
+   const cTier=mem.combatTier||getCompanionCombatTier(kills,saves);
+   const tierTitle=lang==='de'?cTier.name:cTier.nameEn;
+   const xpLbl=cTier.level>=5
+    ?(lang==='de'?`MAX (${cTier.combatScore} XP)`:`MAX (${cTier.combatScore} XP)`)
+    :`${cTier.combatScore}/${cTier.nextScore} XP (${cTier.progressPct}%)`;
+   totalDefeated+=kills;
+   totalSavedPlayer+=saves;
+   return `<div class="battle-stat-card" data-adv-battle="${prof.id}" data-combat-tier="${cTier.id}">
+    <div class="battle-stat-name">
+     <span style="font-size:15px">${prof.icon}</span>
+     <span>${prof.name}</span>
+     <span class="battle-tier-badge" style="color:${cTier.color};border-color:${cTier.color}66" title="Kampferfahrungs-Stufe">${cTier.icon} Lv.${cTier.level} ${tierTitle}</span>
+    </div>
+    <div class="battle-stat-metrics">
+     <div class="battle-stat-pill kills"><span>⚔️ Besiegt</span><b>${kills}</b></div>
+     <div class="battle-stat-pill saves"><span>🛡️ Gerettet</span><b>${saves}×</b></div>
+    </div>
+    <div class="battle-exp-wrap">
+     <div class="battle-exp-top">
+      <span>${cTier.icon} ${lang==='de'?'Kampferfahrung':'Combat XP'} (${prof.trait})</span>
+      <b style="color:${cTier.color}">${xpLbl}</b>
+     </div>
+     <div class="battle-exp-bar-bg">
+      <div class="battle-exp-bar-fill" style="width:${cTier.progressPct}%;background:linear-gradient(90deg,${cTier.color},#6dff9b)"></div>
+     </div>
+    </div>
+   </div>`;
+  }).join('');
+ }
+ if(battleTotals){
+  const discPct=verification.factionModifiers?verification.factionModifiers.shopDiscountPct:0;
+  battleTotals.textContent=lang==='de'
+   ?`✓ Verifiziert · ⚔️ ${totalDefeated} Kills · 🛡️ ${totalSavedPlayer}× Gerettet · 🏷️ -${discPct}% Rabatt`
+   :`✓ Verified · ⚔️ ${totalDefeated} Kills · 🛡️ ${totalSavedPlayer}× Saved · 🏷️ -${discPct}% Discount`;
+ }
  const listEl=$('advRelationsList');
  if(listEl){
   listEl.innerHTML=ADV_ROSTER.map(prof=>{
@@ -8257,8 +8803,19 @@ function renderNpcRelationsModal(){
    const deathRow=mem.lastDeathDesc?`<div class="adv-rel-death">💀 Erinnerung: ${mem.lastDeathDesc}</div>`:'';
    const lastSpoken=(Array.isArray(mem.recentLines)&&mem.recentLines.length)?mem.recentLines[0]:(advInstance&&advInstance.talkText?{text:advInstance.talkText,floor:(S&&S.floor)||1,time:''}:null);
    const quoteRow=lastSpoken?`<div class="adv-rel-last-quote">💬 "${lastSpoken.text}" <small style="opacity:.75">${lastSpoken.floor?`(E${lastSpoken.floor}${lastSpoken.time?' · '+lastSpoken.time:''})`:''}</small></div>`:'';
+   const rawNodes=Array.isArray(mem.historyNodes)?mem.historyNodes:[];
+   const compNodes=rawNodes.map((n,idx)=>classifyNpcMemoryNode(n,prof,idx)).reverse();
+   const keyNodesCount=compNodes.filter(n=>n.isKeyNode).length;
+   const savedFloors=compNodes.filter(n=>n.isCompanionRescue).map(n=>n.floor);
+   const savedFloorBadge=savedFloors.length
+    ?`<span class="mem-node saved">🗝️ ${lang==='de'?'Gerettet E':'Saved F'}${savedFloors.join(', ')}</span>`
+    :'';
+   const isCompOpen=Boolean(npcCompanionMemoryLogOpen[prof.id]);
+   const compDrawerBody=compNodes.length
+    ?compNodes.map(n=>renderMemoryNodeEntryHtml(n,false)).join('')
+    :`<div style="opacity:.7;font-size:10px;padding:4px">${lang==='de'?'Noch keine Gedächtnis-Knoten für diesen Gefährten aufgezeichnet.':'No Memory Nodes recorded for this companion yet.'}</div>`;
    return `
-   <div class="adv-rel-card">
+   <div class="adv-rel-card" data-adv-rel="${prof.id}">
     <div class="adv-rel-avatar" style="border-color:#${prof.col.toString(16)}">${prof.icon}</div>
     <div class="adv-rel-info">
      <div class="adv-rel-top">
@@ -8269,15 +8826,55 @@ function renderNpcRelationsModal(){
       <span class="mem-node kills">⚔️ Feinde besiegt: ${mem.enemiesDefeated||0}</span>
       <span class="mem-node rescues">🛡️ Dich gerettet: ${mem.timesSavedPlayer||0}×</span>
       <span class="mem-node saved">💚 Von dir gerettet: ${mem.savedByPlayer||0}×</span>
+      ${savedFloorBadge}
       <span class="mem-node traded">⚖️ Gehandelt: ${mem.tradedCount||0}×</span>
       <span class="mem-node conflict">💀 Konflikte: ${mem.killedByPlayer||0}×</span>
      </div>
      <div class="adv-rel-need">🧬 Bedürfnis / Ziel: <b>${currentGoal}</b></div>
      ${quoteRow}
      ${deathRow}
+     <button type="button" class="adv-mem-log-toggle${isCompOpen?' expanded':''}" aria-expanded="${isCompOpen?'true':'false'}" onclick="toggleCompanionMemoryLog('${prof.id}')" data-comp-mem-toggle="${prof.id}">
+      📖 Memory Log (${compNodes.length} · ★ ${keyNodesCount}) ${isCompOpen?'▴':'▾'}
+     </button>
+     <div class="adv-mem-log-drawer${isCompOpen?' open':''}" data-comp-mem-drawer="${prof.id}">
+      ${compDrawerBody}
+     </div>
     </div>
    </div>`;
   }).join('');
+ }
+ const memLogData=buildCompanionMemoryLogEntries(npcMemStore,npcMemoryLogFilter);
+ const keyMemoryTotal=memLogData.allEntries.filter(e=>e.isKeyNode).length;
+ const memToggleBtn=$('btnToggleNpcMemoryLog');
+ const memDrawer=$('npcMemoryLogDrawer');
+ const memCountEl=$('npcMemoryLogCount');
+ const memTitleEl=$('npcMemoryLogTitle');
+ const memListEl=$('npcMemoryLogList');
+ if(memTitleEl){
+  memTitleEl.textContent=lang==='de'?'📖 Memory Log (Schlüssel-Erinnerungen & Dungeon-Ebenen)':'📖 Memory Log (Key Memory Nodes & Dungeon Floors)';
+ }
+ if(memToggleBtn){
+  memToggleBtn.setAttribute('aria-expanded',npcMemoryLogExpanded?'true':'false');
+ }
+ if(memDrawer){
+  memDrawer.classList.toggle('open',npcMemoryLogExpanded);
+ }
+ if(memCountEl){
+  const arrow=npcMemoryLogExpanded?'▴ Collapse':'▾ Expand';
+  memCountEl.textContent=`★ ${keyMemoryTotal} Key / ${memLogData.allEntries.length} Nodes · ${arrow}`;
+ }
+ const filterRow=$('npcMemoryFilterRow');
+ if(filterRow){
+  filterRow.querySelectorAll('.npc-memory-filter-btn').forEach(btn=>{
+   btn.classList.toggle('active',btn.getAttribute('data-mem-filter')===npcMemoryLogFilter);
+  });
+ }
+ if(memListEl){
+  if(!memLogData.filtered.length){
+   memListEl.innerHTML=`<div style="opacity:.72;font-size:11px;padding:6px">${lang==='de'?'Noch keine Gedächtnis-Knoten aufgezeichnet. Rette Gefährten in Gefahr, handle oder kämpfe gemeinsam im Dungeon!':'No Memory Nodes recorded yet. Save companions in peril, trade, or fight side-by-side in the dungeon!'}</div>`;
+  }else{
+   memListEl.innerHTML=memLogData.filtered.map(entry=>renderMemoryNodeEntryHtml(entry,true)).join('');
+  }
  }
  const speechCountEl=$('npcSpeechHistoryCount');
  const speechTitleEl=$('npcSpeechHistoryTitle');

@@ -5,24 +5,30 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.util.Log
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -234,51 +240,87 @@ fun AuthScreen(
       modifier = Modifier
         .widthIn(max = 460.dp)
         .fillMaxWidth()
-        .padding(20.dp)
+        .padding(16.dp)
         .border(1.5.dp, Color(0xFF2C3A57), RoundedCornerShape(20.dp)),
       shape = RoundedCornerShape(20.dp),
-      colors = CardDefaults.cardColors(containerColor = Color(0xFF0D121F).copy(alpha = 0.95f)),
+      colors = CardDefaults.cardColors(containerColor = Color(0xFF0D121F).copy(alpha = 0.96f)),
       elevation = CardDefaults.cardElevation(defaultElevation = 12.dp)
     ) {
       Column(
         modifier = Modifier
           .fillMaxWidth()
-          .padding(24.dp),
+          .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
       ) {
-        Surface(
-          shape = RoundedCornerShape(16.dp),
-          color = Color(0xFF1A243B),
-          modifier = Modifier.size(64.dp)
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(176.dp)
         ) {
-          Box(contentAlignment = Alignment.Center) {
-            Icon(
-              imageVector = Icons.Default.SportsEsports,
+          Image(
+            painter = painterResource(id = R.drawable.img_rpg_cover),
+            contentDescription = "Last Relic RPG Cover",
+            modifier = Modifier
+              .fillMaxSize()
+              .testTag("rpg_cover_banner"),
+            contentScale = ContentScale.Crop
+          )
+          Box(
+            modifier = Modifier
+              .fillMaxSize()
+              .background(
+                Brush.verticalGradient(
+                  colors = listOf(
+                    Color.Transparent,
+                    Color(0x880D121F),
+                    Color(0xFF0D121F)
+                  )
+                )
+              )
+          )
+          Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = Color(0xFF050D1A),
+            modifier = Modifier
+              .align(Alignment.BottomCenter)
+              .size(68.dp)
+              .border(2.dp, Color(0xFFFFD54A), RoundedCornerShape(16.dp)),
+            shadowElevation = 8.dp
+          ) {
+            Image(
+              painter = painterResource(id = R.drawable.img_last_relic_icon),
               contentDescription = "Last Relic Symbol",
-              tint = Color(0xFF4FD1FF),
-              modifier = Modifier.size(36.dp)
+              modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(16.dp))
+                .testTag("apk_symbol_image"),
+              contentScale = ContentScale.Crop
             )
           }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Column(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 14.dp),
+          horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+          Text(
+            text = "LAST RELIC",
+            fontSize = 28.sp,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = 3.sp,
+            color = Color(0xFF4FD1FF),
+            textAlign = TextAlign.Center
+          )
 
-        Text(
-          text = "LAST RELIC",
-          fontSize = 30.sp,
-          fontWeight = FontWeight.ExtraBold,
-          letterSpacing = 3.sp,
-          color = Color(0xFF4FD1FF),
-          textAlign = TextAlign.Center
-        )
-
-        Text(
-          text = "3D Roguelite Loot-Dungeon · Play Games Edition",
-          fontSize = 13.sp,
-          color = Color(0xFF9EC7FF),
-          textAlign = TextAlign.Center,
-          modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
-        )
+          Text(
+            text = stringResource(id = R.string.store_short_description),
+            fontSize = 12.sp,
+            color = Color(0xFF9EC7FF),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp)
+          )
 
         Column(
           modifier = Modifier
@@ -383,6 +425,7 @@ fun AuthScreen(
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold
           )
+        }
         }
       }
     }

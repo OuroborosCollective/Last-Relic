@@ -1052,5 +1052,86 @@ class ExampleUnitTest {
     assertTrue(content.contains("function triggerNpcCardPopIn("))
     assertTrue(content.contains("function triggerNpcCardExit("))
   }
+
+  @Test
+  fun `NPC Relations expandable Memory Log highlights key Memory Nodes including dungeon floors where companions were saved`() {
+    val nodes = listOf(
+      GameRuntimeValidator.MemoryNodeInput(
+        type = "EnemyKill",
+        desc = "Besiegte Husk auf Ebene 2",
+        floor = 2,
+        companionId = "kaelen",
+        companionName = "Καλλίας (Kaelen)"
+      ),
+      GameRuntimeValidator.MemoryNodeInput(
+        type = "Saved",
+        desc = "In Gefahr auf Ebene 4 gerettet",
+        floor = 4,
+        companionId = "kaelen",
+        companionName = "Καλλίας (Kaelen)"
+      ),
+      GameRuntimeValidator.MemoryNodeInput(
+        type = "DangerRescue",
+        desc = "Aus Gefahr gerettet auf Ebene 7",
+        floor = 7,
+        companionId = "lyra",
+        companionName = "Λύρα (Lyra)"
+      ),
+      GameRuntimeValidator.MemoryNodeInput(
+        type = "Conflict",
+        desc = "Durch Spieler getötet (auf Ebene 9)",
+        floor = 9,
+        companionId = "draven",
+        companionName = "Δράκων (Draven)"
+      )
+    )
+
+    val allLog = GameRuntimeValidator.buildCompanionMemoryLog(nodes, filterMode = "all")
+    assertEquals(4, allLog.size)
+    // Latest recorded entries appear first
+    assertEquals("Conflict", allLog[0].type)
+    assertEquals(9, allLog[0].floor)
+    assertEquals("red_skull", allLog[0].iconKey)
+    assertEquals("#ff4a4a", allLog[0].iconColorHex)
+
+    // Unique icon assignment across distinct event types
+    val uniqueIconKeys = allLog.map { it.iconKey }.toSet()
+    assertEquals(4, uniqueIconKeys.size)
+
+    val rescueLog = GameRuntimeValidator.buildCompanionMemoryLog(nodes, filterMode = "rescue")
+    assertEquals(2, rescueLog.size)
+    assertTrue(rescueLog.all { it.isKeyNode && it.isCompanionRescue })
+    assertEquals(listOf(7, 4), rescueLog.map { it.floor })
+    assertEquals("emerald_leaf", rescueLog[0].iconKey)
+    assertEquals("green_leaf", rescueLog[1].iconKey)
+    assertEquals("#4ade80", rescueLog[1].iconColorHex)
+
+    val keyLog = GameRuntimeValidator.buildCompanionMemoryLog(nodes, filterMode = "key")
+    assertEquals(3, keyLog.size)
+    assertFalse(keyLog.any { it.type == "EnemyKill" })
+
+    val htmlFile = java.io.File("src/main/assets/index.html").let {
+      if (it.exists()) it else java.io.File("app/src/main/assets/index.html")
+    }
+    assertTrue("index.html must exist", htmlFile.exists())
+    val content = htmlFile.readText()
+    assertTrue(content.contains("id=\"npcMemoryLogBox\""))
+    assertTrue(content.contains("id=\"btnToggleNpcMemoryLog\""))
+    assertTrue(content.contains("id=\"npcMemoryLogDrawer\""))
+    assertTrue(content.contains("id=\"npcMemoryLogList\""))
+    assertTrue(content.contains("function toggleNpcMemoryLog("))
+    assertTrue(content.contains("function toggleCompanionMemoryLog("))
+    assertTrue(content.contains("function setNpcMemoryLogFilter("))
+    assertTrue(content.contains("function classifyNpcMemoryNode("))
+    assertTrue(content.contains("function getMemoryNodeIconMeta("))
+    assertTrue(content.contains("memory-node-entry"))
+    assertTrue(content.contains("memory-node-icon"))
+    assertTrue(content.contains("icon-rescue"))
+    assertTrue(content.contains("icon-conflict"))
+    assertTrue(content.contains("data-node-icon="))
+    assertTrue(content.contains("is-rescue-node"))
+    assertTrue(content.contains("memory-floor-badge"))
+    assertTrue(content.contains("adv-mem-log-drawer"))
+  }
 }
 

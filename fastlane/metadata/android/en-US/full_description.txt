@@ -1,0 +1,11 @@
+Descend into ancient subterranean temples in Last Relic, a 3D top-down action roguelite dungeon crawler RPG.
+
+Choose from five distinct hero classes — Warrior, Rogue, Mage, Paladin, and Necromancer — each equipped with unique weapons, branching skill trees, and class-specific combat mechanics.
+
+Key Features:
+• Five Hero Classes & Branching Skill Trees: Master melee strikes, arcane spells, ranged precision, or summon undead minions with mutually exclusive specialization paths.
+• Procedural Acts & Nephalem Rifts: Battle through dark sanctuary halls, cursed archives, and boss chambers with elite monster affixes and scaled difficulty tiers.
+• Loot Progression & Crafting: Collect weapons, armor, relics, and gems across five rarity tiers, extract legendary powers, and upgrade your gear.
+• Living NPC Companions & Faction Trust: Rescue or battle alongside dungeon companions whose combat tiers and faction trust unlock discounts and buffs at the Guild Shop.
+• Village & Daily Quests: Complete rotating dungeon bounties, track companion speech logs, and decipher ancient Greek relics.
+• Cloud Save & Global Leaderboard: Sign in with Google to synchronize hero progress across devices and compete on the worldwide Top-30 leaderboard, or play directly in local mode.

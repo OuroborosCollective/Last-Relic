@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Last Relic</string>
+    <string name="store_short_description">3D roguelite dungeon crawler RPG with loot, companions, and cloud save.</string>
+    <string name="store_full_description">Descend into ancient subterranean temples in Last Relic, a 3D top-down action roguelite dungeon crawler RPG. Choose from five distinct hero classes, master branching skill trees, team up with dungeon companions, forge legendary loot, and compete on the global leaderboard.</string>
     <string name="admob_app_id" translatable="false">ca-app-pub-2526614647374921~8134608409</string>
     <string name="admob_rewarded_ad_unit_id" translatable="false">ca-app-pub-2526614647374921/8246289044</string>
     <string name="admob_reward_name" translatable="false">Reward</string>

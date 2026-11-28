@@ -196,5 +196,23 @@ class ExampleRobolectricTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     assertEquals("com.aistudio.lastrelic.xkvpzr", context.packageName)
   }
+
+  @Test
+  fun `APK symbol RPG cover and Google Play store listing metadata comply with store rules`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val res = context.resources
+
+    assertTrue("img_last_relic_icon drawable must exist", R.drawable.img_last_relic_icon != 0)
+    assertTrue("img_rpg_cover drawable must exist", R.drawable.img_rpg_cover != 0)
+    assertTrue("ic_launcher mipmap must exist", R.mipmap.ic_launcher != 0)
+    assertTrue("ic_launcher_round mipmap must exist", R.mipmap.ic_launcher_round != 0)
+    assertTrue(res.getDrawable(R.drawable.img_last_relic_icon, context.theme) != null)
+    assertTrue(res.getDrawable(R.drawable.img_rpg_cover, context.theme) != null)
+
+    val shortDesc = context.getString(R.string.store_short_description)
+    val fullDesc = context.getString(R.string.store_full_description)
+    assertTrue("Short description must be non-blank and <= 80 chars", shortDesc.isNotBlank() && shortDesc.length <= 80)
+    assertTrue("Full description must be non-blank and <= 4000 chars", fullDesc.isNotBlank() && fullDesc.length <= 4000)
+  }
 }
 

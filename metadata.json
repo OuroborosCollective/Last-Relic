@@ -1,6 +1,6 @@
 {
   "name": "Last Relic",
-  "description": "3D Top-Down Roguelite Loot-Dungeon RPG mit Cloud-Speicher, globaler Bestenliste, AdMob-Integration und Werbeentfernung.",
+  "description": "3D Top-Down Action-Roguelite Loot-Dungeon RPG mit fünf Heldenklassen, NPC-Gefährten, Cloud-Speicher und weltweiter Bestenliste.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
